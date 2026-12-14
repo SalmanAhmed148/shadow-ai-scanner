@@ -13,3 +13,4 @@ samples/*.md
 samples/*.html
 samples/*.md
 samples/*.html
+.aider*
