@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+build/
+*.db
+*.sqlite3
+*.pcap
+*.pcapng
+samples/*.log
+samples/*.json
+samples/*.md
+samples/*.html
+samples/*.md
+samples/*.html

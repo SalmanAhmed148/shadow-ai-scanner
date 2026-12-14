@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-ai-scanner"
+version = "0.1.0"
+description = "Passive network-log scanner for discovering unsanctioned AI services and internal shadow LLMs."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+shadow-ai-scanner = "shadow_ai_scanner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+shadow_ai_scanner = ["data/*.yaml"]

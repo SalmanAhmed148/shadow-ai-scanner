@@ -1,0 +1,17 @@
+# Optional organization AI governance policy.
+# Any service ID from data/fingerprints.yaml not listed here defaults to "unapproved".
+
+approved:
+  - github-copilot
+  - glean
+  - writer
+
+restricted:
+  - openai-api
+  - anthropic-api
+  - google-ai-studio
+
+prohibited:
+  - deepseek-chat
+  - deepseek-api
+  - qwen-chat

@@ -1,0 +1,781 @@
+# fingerprints.yaml — AI service fingerprint database for shadow-AI detection
+# Schema v1: services[] matched by domain/SNI suffix; local_llm_signatures[] matched by port + HTTP path probes.
+# Rule: only vendor-specific hosts are listed; broad portal or shared CDN domains are excluded for false-positive control.
+
+services:
+  # ---- Consumer chat / assistants ----
+  - id: openai-chatgpt
+    name: ChatGPT
+    vendor: OpenAI
+    category: consumer_chat
+    risk_level: high
+    risk_reason: "Consumer web interface where free-tier prompts may be used for model training unless opted out."
+    domains:
+      - chatgpt.com
+      - chat.openai.com
+    sni_patterns:
+      - "*.chatgpt.com"
+      - "chat.openai.com"
+    auth_endpoints:
+      - auth.openai.com
+      - auth0.openai.com
+
+  - id: anthropic-claude
+    name: Claude
+    vendor: Anthropic
+    category: consumer_chat
+    risk_level: high
+    risk_reason: "Consumer conversations may be retained and used for model training unless the user opts out."
+    domains:
+      - claude.ai
+    sni_patterns:
+      - "claude.ai"
+      - "*.claude.ai"
+    auth_endpoints: []
+
+  - id: google-gemini
+    name: Google Gemini
+    vendor: Google
+    category: consumer_chat
+    risk_level: medium
+    risk_reason: "Free-tier Gemini chats may be reviewed by human raters and retained to improve Google products."
+    domains:
+      - gemini.google.com
+    sni_patterns:
+      - "gemini.google.com"
+    auth_endpoints: []
+
+  - id: google-notebooklm
+    name: NotebookLM
+    vendor: Google
+    category: consumer_chat
+    risk_level: medium
+    risk_reason: "Employees upload internal documents, wikis and recordings as notebook sources to a personal Google account."
+    domains:
+      - notebooklm.google.com
+    sni_patterns:
+      - "notebooklm.google.com"
+    auth_endpoints: []
+
+  - id: microsoft-copilot
+    name: Microsoft Copilot (Consumer)
+    vendor: Microsoft
+    category: consumer_chat
+    risk_level: high
+    risk_reason: "Staff signing into consumer Copilot with work credentials route internal data into a personal Microsoft account outside tenant controls."
+    domains:
+      - copilot.microsoft.com
+      - copilot.cloud.microsoft
+    sni_patterns:
+      - "copilot.microsoft.com"
+      - "copilot.cloud.microsoft"
+    auth_endpoints: []
+
+  - id: perplexity
+    name: Perplexity AI
+    vendor: Perplexity
+    category: consumer_chat
+    risk_level: medium
+    risk_reason: "AI search engine; queries and uploaded files about internal research are sent to third-party indexes and LLM providers."
+    domains:
+      - perplexity.ai
+    sni_patterns:
+      - "perplexity.ai"
+      - "*.perplexity.ai"
+    auth_endpoints: []
+
+  - id: mistral-le-chat
+    name: Le Chat
+    vendor: Mistral AI
+    category: consumer_chat
+    risk_level: medium
+    risk_reason: "Consumer chat with code interpreter and web search; conversations persist in a personal Mistral account."
+    domains:
+      - chat.mistral.ai
+    sni_patterns:
+      - "chat.mistral.ai"
+    auth_endpoints: []
+
+  - id: deepseek-chat
+    name: DeepSeek
+    vendor: DeepSeek
+    category: consumer_chat
+    risk_level: high
+    risk_reason: "China-hosted chat service; prompts and uploads are stored and may be used for training under PRC jurisdiction."
+    domains:
+      - chat.deepseek.com
+    sni_patterns:
+      - "chat.deepseek.com"
+    auth_endpoints: []
+
+  - id: xai-grok
+    name: Grok
+    vendor: xAI
+    category: consumer_chat
+    risk_level: medium
+    risk_reason: "Consumer chatbot with real-time social data access; conversations held in a personal xAI account with no enterprise terms."
+    domains:
+      - grok.com
+    sni_patterns:
+      - "grok.com"
+    auth_endpoints:
+      - accounts.x.ai
+
+  - id: character-ai
+    name: Character.AI
+    vendor: Character.AI
+    category: consumer_chat
+    risk_level: medium
+    risk_reason: "Entertainment roleplay chatbot; employees pasting internal details into personas creates data-leak and HR exposure."
+    domains:
+      - character.ai
+      - beta.character.ai
+    sni_patterns:
+      - "character.ai"
+      - "*.character.ai"
+    auth_endpoints: []
+
+  - id: poe
+    name: Poe
+    vendor: Quora
+    category: consumer_chat
+    risk_level: medium
+    risk_reason: "Multi-model aggregator; one personal account grants access to dozens of LLMs with no centralized audit trail."
+    domains:
+      - poe.com
+    sni_patterns:
+      - "poe.com"
+    auth_endpoints: []
+
+  - id: meta-ai
+    name: Meta AI
+    vendor: Meta
+    category: consumer_chat
+    risk_level: medium
+    risk_reason: "Assistant embedded across Meta apps and web; voice and text interactions may be used to train Meta models."
+    domains:
+      - meta.ai
+    sni_patterns:
+      - "meta.ai"
+    auth_endpoints: []
+
+  - id: qwen-chat
+    name: Qwen Chat
+    vendor: Alibaba Cloud
+    category: consumer_chat
+    risk_level: high
+    risk_reason: "China-hosted assistant; prompts and uploads stored under PRC jurisdiction with default training use."
+    domains:
+      - chat.qwen.ai
+    sni_patterns:
+      - "chat.qwen.ai"
+    auth_endpoints: []
+
+  - id: kimi-moonshot
+    name: Kimi
+    vendor: Moonshot AI
+    category: consumer_chat
+    risk_level: high
+    risk_reason: "China-hosted long-document assistant; internal reports uploaded for summarization are stored under PRC jurisdiction."
+    domains:
+      - kimi.com
+      - kimi.moonshot.cn
+      - api.moonshot.cn
+    sni_patterns:
+      - "kimi.com"
+      - "kimi.moonshot.cn"
+      - "api.moonshot.cn"
+    auth_endpoints: []
+
+  - id: zhipu-chatglm
+    name: GLM Chat (Zhipu / Z.ai)
+    vendor: Zhipu AI
+    category: consumer_chat
+    risk_level: high
+    risk_reason: "China-hosted GLM assistants; internal documents processed under PRC data regulations."
+    domains:
+      - chatglm.cn
+      - chat.z.ai
+      - open.bigmodel.cn
+    sni_patterns:
+      - "chatglm.cn"
+      - "chat.z.ai"
+      - "open.bigmodel.cn"
+    auth_endpoints: []
+
+  # ---- Coding assistants ----
+  - id: cursor
+    name: Cursor
+    vendor: Anysphere
+    category: coding_assistant
+    risk_level: high
+    risk_reason: "AI-first IDE that uploads source code, repository context and diffs to cloud models on every request."
+    domains:
+      - cursor.com
+      - cursor.sh
+      - api2.cursor.sh
+    sni_patterns:
+      - "cursor.com"
+      - "cursor.sh"
+      - "api2.cursor.sh"
+    auth_endpoints: []
+
+  - id: github-copilot
+    name: GitHub Copilot
+    vendor: GitHub
+    category: coding_assistant
+    risk_level: medium
+    risk_reason: "Individual plans transmit code snippets to cloud models; plan tier is often mismatched to the user's actual employment status."
+    domains:
+      - api.githubcopilot.com
+      - api.individual.githubcopilot.com
+    sni_patterns:
+      - "api.githubcopilot.com"
+      - "api.individual.githubcopilot.com"
+    auth_endpoints: []
+
+  - id: codeium
+    name: Codeium
+    vendor: Codeium
+    category: coding_assistant
+    risk_level: medium
+    risk_reason: "Free-tier autocomplete extension sends code context to vendor cloud; self-hosting is reserved for paid enterprise plans."
+    domains:
+      - codeium.com
+      - server.codeium.com
+    sni_patterns:
+      - "codeium.com"
+      - "server.codeium.com"
+    auth_endpoints: []
+
+  - id: windsurf
+    name: Windsurf IDE
+    vendor: Windsurf
+    category: coding_assistant
+    risk_level: high
+    risk_reason: "Agentic IDE executes whole-codebase edits; repository content and terminal output are streamed to vendor cloud models."
+    domains:
+      - windsurf.com
+      - server.codeium.com
+    sni_patterns:
+      - "windsurf.com"
+      - "server.codeium.com"
+    auth_endpoints: []
+
+  - id: tabnine
+    name: Tabnine
+    vendor: Tabnine
+    category: coding_assistant
+    risk_level: low
+    risk_reason: "Enterprise code assistant with self-hosted and air-gapped deployment options; when deployed, code stays inside the tenant."
+    domains:
+      - tabnine.com
+    sni_patterns:
+      - "tabnine.com"
+    auth_endpoints: []
+
+  - id: amazon-q-developer
+    name: Amazon Q Developer
+    vendor: Amazon Web Services
+    category: coding_assistant
+    risk_level: low
+    risk_reason: "Runs inside the organization's AWS tenant with IAM controls; calls to AWS service endpoints are typically sanctioned and CloudTrail-logged."
+    domains:
+      - codewhisperer.us-east-1.amazonaws.com
+      - qbusiness.us-east-1.amazonaws.com
+    sni_patterns:
+      - "codewhisperer.us-east-1.amazonaws.com"
+      - "qbusiness.us-east-1.amazonaws.com"
+    auth_endpoints: []
+
+  - id: bolt-new
+    name: Bolt.new
+    vendor: StackBlitz
+    category: coding_assistant
+    risk_level: medium
+    risk_reason: "Prompt-to-app platform; project code and secrets pasted into prompts are stored in a personal vendor workspace."
+    domains:
+      - bolt.new
+    sni_patterns:
+      - "bolt.new"
+      - "*.bolt.new"
+    auth_endpoints: []
+
+  # ---- Model / inference APIs ----
+  - id: openai-api
+    name: OpenAI Platform API
+    vendor: OpenAI
+    category: model_api
+    risk_level: medium
+    risk_reason: "API keys provisioned by individual employees bypass procurement; prompts and files leave the network without central logging."
+    domains:
+      - api.openai.com
+      - platform.openai.com
+    sni_patterns:
+      - "api.openai.com"
+      - "platform.openai.com"
+    auth_endpoints:
+      - auth.openai.com
+      - auth0.openai.com
+
+  - id: anthropic-api
+    name: Anthropic API
+    vendor: Anthropic
+    category: model_api
+    risk_level: medium
+    risk_reason: "Console-issued keys move source code and internal documents to a third-party LLM outside approved channels."
+    domains:
+      - api.anthropic.com
+      - console.anthropic.com
+    sni_patterns:
+      - "api.anthropic.com"
+      - "console.anthropic.com"
+    auth_endpoints:
+      - console.anthropic.com
+
+  - id: google-ai-studio
+    name: Google AI Studio
+    vendor: Google
+    category: model_api
+    risk_level: medium
+    risk_reason: "Free-tier experiments may use submitted prompts and files to improve Google products; keys shared across personal projects."
+    domains:
+      - aistudio.google.com
+      - generativelanguage.googleapis.com
+    sni_patterns:
+      - "aistudio.google.com"
+      - "generativelanguage.googleapis.com"
+    auth_endpoints: []
+
+  - id: perplexity-api
+    name: Perplexity API
+    vendor: Perplexity
+    category: model_api
+    risk_level: medium
+    risk_reason: "Search-augmented LLM API queried with personal keys; prompts leave the network without central logging."
+    domains:
+      - api.perplexity.ai
+    sni_patterns:
+      - "api.perplexity.ai"
+    auth_endpoints: []
+
+  - id: mistral-api
+    name: Mistral AI API
+    vendor: Mistral AI
+    category: model_api
+    risk_level: medium
+    risk_reason: "Inference API accessed with self-provisioned keys; corporate prompts and embeddings bypass DLP controls."
+    domains:
+      - api.mistral.ai
+      - console.mistral.ai
+    sni_patterns:
+      - "api.mistral.ai"
+      - "console.mistral.ai"
+    auth_endpoints: []
+
+  - id: cohere-api
+    name: Cohere Platform API
+    vendor: Cohere
+    category: model_api
+    risk_level: medium
+    risk_reason: "LLM and embeddings API used by individual developer scripts; inputs and outputs are invisible to security monitoring."
+    domains:
+      - api.cohere.com
+      - dashboard.cohere.com
+    sni_patterns:
+      - "api.cohere.com"
+      - "dashboard.cohere.com"
+    auth_endpoints: []
+
+  - id: groq-api
+    name: Groq API
+    vendor: Groq
+    category: model_api
+    risk_level: low
+    risk_reason: "Pass-through inference host with strict no-training terms; residual risk is unmanaged personal keys and spend."
+    domains:
+      - api.groq.com
+      - console.groq.com
+    sni_patterns:
+      - "api.groq.com"
+      - "console.groq.com"
+    auth_endpoints: []
+
+  - id: together-ai
+    name: Together AI
+    vendor: Together AI
+    category: model_api
+    risk_level: medium
+    risk_reason: "Open-weight model inference API; personal keys route internal prompts to hosted models of varying provenance and policy."
+    domains:
+      - api.together.xyz
+      - api.together.ai
+    sni_patterns:
+      - "api.together.xyz"
+      - "api.together.ai"
+    auth_endpoints: []
+
+  - id: hugging-face
+    name: Hugging Face
+    vendor: Hugging Face
+    category: model_api
+    risk_level: medium
+    risk_reason: "Model hub and hosted inference; employees pull unvetted community models and send data to Spaces and Inference endpoints."
+    domains:
+      - huggingface.co
+      - api-inference.huggingface.co
+    sni_patterns:
+      - "huggingface.co"
+      - "*.huggingface.co"
+    auth_endpoints: []
+
+  - id: replicate
+    name: Replicate
+    vendor: Replicate
+    category: model_api
+    risk_level: medium
+    risk_reason: "Hosted open-model API run from personal accounts; prompts, images and fine-tuning data leave the network unlogged."
+    domains:
+      - replicate.com
+      - api.replicate.com
+    sni_patterns:
+      - "replicate.com"
+      - "api.replicate.com"
+    auth_endpoints: []
+
+  - id: deepseek-api
+    name: DeepSeek API
+    vendor: DeepSeek
+    category: model_api
+    risk_level: high
+    risk_reason: "China-hosted LLM API; source code and internal data sent by developer scripts are stored outside EU/US regulatory reach."
+    domains:
+      - api.deepseek.com
+      - platform.deepseek.com
+    sni_patterns:
+      - "api.deepseek.com"
+      - "platform.deepseek.com"
+    auth_endpoints: []
+
+  - id: xai-api
+    name: xAI API
+    vendor: xAI
+    category: model_api
+    risk_level: medium
+    risk_reason: "Grok model API provisioned with personal keys; prompts and files bypass procurement and logging."
+    domains:
+      - api.x.ai
+      - console.x.ai
+    sni_patterns:
+      - "api.x.ai"
+      - "console.x.ai"
+    auth_endpoints:
+      - accounts.x.ai
+
+  - id: openrouter
+    name: OpenRouter
+    vendor: OpenRouter
+    category: model_api
+    risk_level: medium
+    risk_reason: "Single key routes prompts to 100+ upstream providers with inconsistent retention and training policies."
+    domains:
+      - openrouter.ai
+    sni_patterns:
+      - "openrouter.ai"
+    auth_endpoints: []
+
+  # ---- Media generation ----
+  - id: openai-sora
+    name: Sora
+    vendor: OpenAI
+    category: media_gen
+    risk_level: medium
+    risk_reason: "Text-to-video service; uploaded media, faces and prompts are processed in a personal OpenAI workspace with no enterprise retention controls."
+    domains:
+      - sora.com
+      - sora.chatgpt.com
+    sni_patterns:
+      - "sora.com"
+      - "sora.chatgpt.com"
+    auth_endpoints:
+      - auth.openai.com
+
+  - id: midjourney
+    name: Midjourney
+    vendor: Midjourney
+    category: media_gen
+    risk_level: high
+    risk_reason: "Prompts and generated images are public in the community gallery by default; corporate prompts can reveal roadmap and unreleased assets."
+    domains:
+      - midjourney.com
+      - docs.midjourney.com
+    sni_patterns:
+      - "midjourney.com"
+      - "*.midjourney.com"
+    auth_endpoints: []
+
+  - id: runway
+    name: Runway
+    vendor: Runway
+    category: media_gen
+    risk_level: medium
+    risk_reason: "Video generation suite; uploaded footage, brand assets and likenesses are processed in personal workspaces."
+    domains:
+      - runwayml.com
+      - build.runwayml.com
+      - api.dev.runwayml.com
+    sni_patterns:
+      - "runwayml.com"
+      - "build.runwayml.com"
+      - "api.dev.runwayml.com"
+    auth_endpoints: []
+
+  - id: elevenlabs
+    name: ElevenLabs
+    vendor: ElevenLabs
+    category: media_gen
+    risk_level: medium
+    risk_reason: "Voice cloning and TTS; uploaded voice samples of employees or customers create biometric and impersonation risk."
+    domains:
+      - elevenlabs.io
+      - api.elevenlabs.io
+    sni_patterns:
+      - "elevenlabs.io"
+      - "api.elevenlabs.io"
+    auth_endpoints: []
+
+  - id: suno
+    name: Suno
+    vendor: Suno
+    category: media_gen
+    risk_level: medium
+    risk_reason: "AI music generator; lyrics containing internal product details or licensed material are processed under consumer terms."
+    domains:
+      - suno.com
+      - suno.ai
+    sni_patterns:
+      - "suno.com"
+      - "suno.ai"
+    auth_endpoints: []
+
+  - id: synthesia
+    name: Synthesia
+    vendor: Synthesia
+    category: media_gen
+    risk_level: medium
+    risk_reason: "AI avatar video platform; executive likenesses and internal scripts uploaded outside approved comms tooling create deepfake exposure."
+    domains:
+      - synthesia.io
+      - api.synthesia.io
+    sni_patterns:
+      - "synthesia.io"
+      - "api.synthesia.io"
+    auth_endpoints: []
+
+  - id: stability-ai
+    name: Stability AI
+    vendor: Stability AI
+    category: media_gen
+    risk_level: medium
+    risk_reason: "Image generation via API and DreamStudio on personal credits; prompts and outputs unmonitored, license terms vary by model."
+    domains:
+      - stability.ai
+      - api.stability.ai
+      - dreamstudio.ai
+    sni_patterns:
+      - "stability.ai"
+      - "api.stability.ai"
+      - "dreamstudio.ai"
+    auth_endpoints: []
+
+  - id: leonardo-ai
+    name: Leonardo.Ai
+    vendor: Leonardo.Ai
+    category: media_gen
+    risk_level: medium
+    risk_reason: "Image generation workspace; brand assets and unreleased designs uploaded to personal accounts under consumer terms."
+    domains:
+      - leonardo.ai
+      - api.leonardo.ai
+    sni_patterns:
+      - "leonardo.ai"
+      - "api.leonardo.ai"
+    auth_endpoints: []
+
+  - id: luma-ai
+    name: Luma Dream Machine
+    vendor: Luma AI
+    category: media_gen
+    risk_level: medium
+    risk_reason: "Text and image-to-video generation; uploaded product footage processed under consumer terms with no enterprise retention."
+    domains:
+      - lumalabs.ai
+      - api.lumalabs.ai
+    sni_patterns:
+      - "lumalabs.ai"
+      - "api.lumalabs.ai"
+    auth_endpoints: []
+
+  - id: heygen
+    name: HeyGen
+    vendor: HeyGen
+    category: media_gen
+    risk_level: medium
+    risk_reason: "AI avatar video generation; employee likenesses and voices cloned outside approved tooling."
+    domains:
+      - heygen.com
+      - app.heygen.com
+      - api.heygen.com
+    sni_patterns:
+      - "heygen.com"
+      - "app.heygen.com"
+      - "api.heygen.com"
+    auth_endpoints: []
+
+  # ---- Enterprise AI platforms ----
+  - id: jasper
+    name: Jasper
+    vendor: Jasper
+    category: enterprise_ai
+    risk_level: medium
+    risk_reason: "Marketing AI copilot; brand voice, campaign plans and unreleased product copy processed in vendor cloud."
+    domains:
+      - jasper.ai
+    sni_patterns:
+      - "jasper.ai"
+      - "*.jasper.ai"
+    auth_endpoints: []
+
+  - id: writer
+    name: Writer
+    vendor: Writer
+    category: enterprise_ai
+    risk_level: low
+    risk_reason: "Enterprise writing platform usually procured centrally with no-training guarantees; low risk when covered by a corporate DPA."
+    domains:
+      - writer.com
+      - app.writer.com
+      - api.writer.com
+    sni_patterns:
+      - "writer.com"
+      - "app.writer.com"
+      - "api.writer.com"
+    auth_endpoints: []
+
+  - id: glean
+    name: Glean
+    vendor: Glean
+    category: enterprise_ai
+    risk_level: low
+    risk_reason: "Workplace AI search with SSO and permissions-aware retrieval over sanctioned corporate content."
+    domains:
+      - glean.com
+    sni_patterns:
+      - "glean.com"
+      - "*.glean.com"
+    auth_endpoints: []
+
+  - id: otter-ai
+    name: Otter.ai
+    vendor: Otter.ai
+    category: enterprise_ai
+    risk_level: medium
+    risk_reason: "Meeting bot records and transcribes internal calls; audio and transcripts accumulate in personal workspaces."
+    domains:
+      - otter.ai
+    sni_patterns:
+      - "otter.ai"
+      - "*.otter.ai"
+    auth_endpoints: []
+
+  - id: fireflies-ai
+    name: Fireflies.ai
+    vendor: Fireflies.ai
+    category: enterprise_ai
+    risk_level: medium
+    risk_reason: "Meeting recorder joins calls and pushes transcripts, often including unreleased strategy, to personal team workspaces."
+    domains:
+      - fireflies.ai
+      - app.fireflies.ai
+    sni_patterns:
+      - "fireflies.ai"
+      - "app.fireflies.ai"
+    auth_endpoints: []
+
+local_llm_signatures:
+  - id: ollama-local
+    name: Ollama Inference Server
+    default_ports: [11434]
+    http_paths: ["/api/generate", "/api/chat", "/v1/chat/completions"]
+    risk_level: high
+    risk_reason: "Unmonitored internal LLM server running on RFC1918 private network."
+
+  - id: vllm-local
+    name: vLLM Inference Server
+    default_ports: [8000]
+    http_paths: ["/v1/chat/completions", "/v1/completions", "/v1/models"]
+    risk_level: high
+    risk_reason: "OpenAI-compatible inference server exposing internal models on the network with no authentication by default."
+
+  - id: lm-studio-local
+    name: LM Studio Local Server
+    default_ports: [1234]
+    http_paths: ["/v1/chat/completions", "/v1/models", "/api/v0/models"]
+    risk_level: high
+    risk_reason: "Desktop LLM runtime exposing an OpenAI-compatible API reachable by other machines on the LAN."
+
+  - id: llama-cpp-local
+    name: llama.cpp Server
+    default_ports: [8080]
+    http_paths: ["/v1/chat/completions", "/completion", "/health"]
+    risk_level: high
+    risk_reason: "Lightweight local LLM server bound to all interfaces by default; prompts and models unmonitored."
+
+  - id: localai-local
+    name: LocalAI
+    default_ports: [8080]
+    http_paths: ["/v1/chat/completions", "/v1/models"]
+    risk_level: high
+    risk_reason: "Self-hosted OpenAI drop-in replacement serving arbitrary community models without audit logging."
+
+  - id: textgen-webui-local
+    name: Text Generation WebUI (oobabooga)
+    default_ports: [5000]
+    http_paths: ["/v1/chat/completions", "/api/v1/generate", "/v1/models"]
+    risk_level: high
+    risk_reason: "Hobbyist LLM web UI frequently left running on workstations with an unauthenticated API."
+
+  - id: open-webui-local
+    name: Open WebUI
+    default_ports: [3000]
+    http_paths: ["/api/chat/completions", "/api/v1/auths/signin", "/api/v1/chats/"]
+    risk_level: high
+    risk_reason: "Multi-user LLM frontend often deployed on internal Docker hosts without SSO, retention or audit controls."
+
+  - id: litellm-proxy
+    name: LiteLLM Proxy
+    default_ports: [4000]
+    http_paths: ["/v1/chat/completions", "/model/info", "/health/liveliness"]
+    risk_level: high
+    risk_reason: "LLM gateway aggregating provider keys; frequently deployed by teams without SSO, budgets or audit logs."
+
+  - id: jan-local
+    name: Jan Local API
+    default_ports: [1337]
+    http_paths: ["/v1/chat/completions", "/v1/models"]
+    risk_level: medium
+    risk_reason: "Desktop assistant exposing a local OpenAI-compatible endpoint that may accept LAN traffic."
+
+  - id: gpt4all-local
+    name: GPT4All Local API
+    default_ports: [4891]
+    http_paths: ["/v1/chat/completions", "/v1/models"]
+    risk_level: medium
+    risk_reason: "Desktop LLM application with an optional local API server reachable from the network segment."
+
+  - id: comfyui-local
+    name: ComfyUI
+    default_ports: [8188]
+    http_paths: ["/prompt", "/queue", "/history"]
+    risk_level: medium
+    risk_reason: "Local image and video generation server; prompts and outputs unmonitored on the internal network."
